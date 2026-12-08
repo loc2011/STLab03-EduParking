@@ -1,0 +1,13 @@
+﻿requirement,description,PASS,FAIL,BLOCKED,total,result
+REQ-01,Biển số đúng mẫu NNL-NNNNN,9,0,0,9,PASS
+REQ-02,Làm tròn giờ gửi lên; tối thiểu 1 giờ; thời gian hợp lệ,3,2,0,5,FAIL
+REQ-03,"Phí MOTORBIKE theo gói đầu, giờ thêm và mức trần",6,0,0,6,PASS
+REQ-04,Phí CAR và từ chối loại xe không hỗ trợ,7,0,0,7,PASS
+REQ-05,Tính tỷ lệ lấp đầy; từ chối sức chứa không hợp lệ,5,0,0,5,PASS
+REQ-06,"Điều kiện vào: biển hợp lệ, không blacklist, nợ dưới 100.000đ",5,2,0,7,FAIL
+REQ-07,Check-in thành công ghi nhận xe và tăng occupied,2,0,0,2,PASS
+REQ-08,Bãi đầy bị từ chối và không đổi state,2,0,0,2,PASS
+REQ-09,Xe đã ở trong bãi không được check-in lần nữa,1,1,0,2,FAIL
+REQ-10,"Check-out trả phí, xóa xe, giảm occupied và cộng dồn doanh thu",3,0,0,3,PASS
+REQ-11,Check-out xe không ở trong bãi bị từ chối,2,0,0,2,PASS
+REQ-12,Mất vé cộng 50.000đ vào phí và doanh thu,0,2,0,2,FAIL

@@ -1,0 +1,37 @@
+﻿requirement_id,test_type,input,expected,derivation_from_requirement,assertion,test_trace
+REQ-01,positive,"plate=""59A-12345""",True,Đúng 2 chữ số + 1 chữ hoa + dấu gạch + 5 chữ số,assert is True,test_positive_standard_plate_is_valid
+REQ-01,negative,"plate=""59a-12345""",False,Chữ cái bắt buộc viết hoa,assert is False,test_negative_wrong_plate_format_is_rejected
+REQ-01,edge,"plate=""00A-00000""; ""99Z-99999""",True; True,Hai đầu miền chữ số vẫn khớp mẫu,assert is True,test_edge_plate_digit_bounds_are_valid
+REQ-02,positive,duration=61 minutes,2 hours,Thời gian vượt 60 phút nên làm tròn lên 2 giờ,assert == 2,test_positive_sixty_one_minutes_rounds_up_to_two_hours
+REQ-02,negative,time_out = time_in - 1 second,ValueError(INVALID_TIME),Giờ ra trước giờ vào bị từ chối,pytest.raises(match=...),test_negative_checkout_before_checkin_raises_invalid_time
+REQ-02,edge,0 / 60 / 120 minutes,1 / 1 / 2 hours,Tối thiểu 1 giờ; đúng 60 phút = 1 giờ; đúng 120 phút = 2 giờ,parametrize + equality,test_edge_minimum_and_exact_hour_boundaries
+REQ-03,positive,"MOTORBIKE, 5 hours","7,000 VND","5,000 cho 4 giờ đầu + 2,000 cho giờ thứ 5",assert equality,test_positive_five_hours_add_one_hour_fee
+REQ-03,negative,"MOTORBIKE, 0 hours",ValueError(INVALID_HOURS),Số giờ < 1 không hợp lệ,pytest.raises(match=...),test_negative_zero_hours_raises_invalid_hours
+REQ-03,edge,"MOTORBIKE, 16 / 17 hours","29,000 / 30,000 VND","16 giờ = 5,000 + 12×2,000; 17 giờ chạm trần 30,000",parametrize + equality,test_edge_motorbike_fee_cap
+REQ-04,positive,"CAR, 3 hours","30,000 VND","20,000 cho 2 giờ đầu + 10,000 cho giờ thứ 3",assert equality,test_positive_three_hours_add_one_hour_fee
+REQ-04,negative,"vehicle=""TRUCK""",ValueError(INVALID_VEHICLE),Chỉ MOTORBIKE và CAR được hỗ trợ,pytest.raises(match=...),test_negative_unknown_vehicle_is_rejected
+REQ-04,edge,"CAR, 20 / 21 hours","200,000 / 200,000 VND",20 giờ chạm trần; 21 giờ không vượt trần,parametrize + equality,test_edge_car_fee_reaches_and_stays_at_cap
+REQ-05,positive,"occupied=1, capacity=4",25.0%,1 / 4 × 100,pytest.approx,test_positive_one_of_four_is_twenty_five_percent
+REQ-05,negative,capacity=0 hoặc -1,ValueError(INVALID_CAPACITY),Sức chứa ≤ 0 không hợp lệ,pytest.raises(match=...),test_negative_nonpositive_capacity_is_rejected
+REQ-05,edge,occupied/capacity = 0/10 và 10/10,0% và 100%,Bãi trống và bãi đầy,pytest.approx,test_edge_empty_and_full_lot_rates
+REQ-06,positive,"plate hợp lệ; debt=99,999; không blacklist",True,"Nợ phải dưới 100,000; 99,999 thỏa điều kiện",assert is True,test_edge_debt_must_be_strictly_below_limit
+REQ-06,negative,plate nằm trong blacklist,False,Biển số blacklist không được vào,assert is False,test_negative_blacklisted_plate_cannot_enter
+REQ-06,edge,"debt=100,000 / 100,001",False / False,"DƯỚI 100,000 là bất đẳng thức nghiêm",parametrize + boolean,test_edge_debt_must_be_strictly_below_limit
+REQ-07,positive,"check_in(59A-12345, CAR, IN)",inside có plate; occupied=1,Check-in thành công ghi nhận xe và tăng số xe trong bãi 1,assert state equality,test_positive_checkin_records_vehicle_and_increments_occupied
+REQ-07,negative,"plate=""59a-12345""",NOT_ALLOWED; state unchanged,Biển số sai mẫu không đủ điều kiện vào,pytest.raises + state equality,TestReq06 / TestReq07 input validation
+REQ-07,edge,"Bãi rỗng, capacity=3; check-in xe đầu tiên",occupied=1,"Từ trạng thái 0 xe, sau một check-in thành công là 1",assert state equality,test_edge_first_vehicle_changes_empty_lot_to_one_occupied
+REQ-08,positive,"capacity=2, occupied=1; plate khác check-in",occupied=2,Bãi chưa đầy nên vẫn còn một chỗ,assert state equality,test_positive_different_plate_can_enter_while_first_is_inside
+REQ-08,negative,"capacity=1, occupied=1; check-in plate khác",ValueError(LOT_FULL),Bãi đầy bị từ chối,pytest.raises(match=...),test_negative_full_lot_rejects_checkin_without_state_change
+REQ-08,edge,capacity=1 sau khi vừa check-in xe đầu tiên,"occupied=1, inside count=1",Đúng bằng sức chứa được xem là đầy,assert equality,test_edge_capacity_one_is_full_after_first_successful_checkin
+REQ-09,positive,Một xe đang ở trong bãi; xe khác check-in,occupied tăng 1,Không trùng biển số nên xe khác vẫn được vào,assert state equality,test_positive_different_plate_can_enter_while_first_is_inside
+REQ-09,negative,Check-in lại cùng plate khi còn chỗ,ValueError(ALREADY_INSIDE); state unchanged,Xe đã ở trong bãi bị từ chối và số xe không đổi,pytest.raises + snapshot,test_negative_duplicate_checkin_raises_and_keeps_occupied_unchanged
+REQ-09,edge,Duplicate plate khi lot còn 2 chỗ trống,ALREADY_INSIDE; occupied giữ nguyên,"Đảm bảo lỗi đúng là duplicate, không bị che bởi LOT_FULL",pytest.raises + equality,test_negative_duplicate_checkin_raises_and_keeps_occupied_unchanged
+REQ-10,positive,Check-out xe MOTORBIKE sau 121 phút,"Fee=5,000; occupied=0; plate removed; revenue=5,000",121 phút làm tròn 3 giờ; vẫn thuộc gói 4 giờ đầu,assert fee + state,test_positive_checkout_returns_fee_and_updates_all_state
+REQ-10,negative,Check-out với time_out trước time_in,INVALID_TIME; state unchanged,Thời gian không hợp lệ phải bị từ chối trước khi thay đổi state,pytest.raises + snapshot,test_negative_invalid_time_keeps_vehicle_and_revenue_unchanged
+REQ-10,edge,Hai checkout hợp lệ liên tiếp: 121 và 241 phút,"Revenue cộng dồn 12,000","5,000 + 7,000; doanh thu phải cộng dồn",assert equality + state,test_positive_revenue_accumulates_across_two_checkouts
+REQ-11,positive,Xe đang ở trong bãi rồi checkout,Checkout thành công,Biển số tồn tại trong inside nên không báo NOT_INSIDE,assert successful state,TestReq10Checkout
+REQ-11,negative,Checkout plate chưa từng vào,ValueError(NOT_INSIDE),Không có plate trong inside,pytest.raises(match=...),test_negative_checkout_unknown_plate_raises_not_inside
+REQ-11,edge,Checkout lại cùng plate sau khi đã checkout,ValueError(NOT_INSIDE),Sau lần checkout đầu plate đã bị xóa khỏi inside,pytest.raises + state snapshot,test_edge_second_checkout_after_success_is_not_inside
+REQ-12,positive,"Mất vé, MOTORBIKE, 121 phút","Fee=55,000; revenue=55,000","5,000 phí gửi + 50,000 phụ thu; phụ thu phải vào cả fee và revenue",assert equality + state,test_positive_lost_ticket_adds_surcharge_to_fee_and_revenue
+REQ-12,negative,Checkout bình thường lost_ticket=False,"Không cộng 50,000",Chỉ khi mất vé mới phát sinh phụ thu,assert equality,TestReq10Checkout
+REQ-12,edge,"Mất vé, thời gian gửi tối thiểu","Fee và revenue=55,000","Phí tối thiểu 5,000 + phụ thu 50,000",assert equality + state,test_edge_lost_ticket_surcharge_is_added_once

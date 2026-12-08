@@ -1,0 +1,25 @@
+﻿requirement_id,condition_id,scenario_id,condition_or_scenario,test_classification,test_objective
+REQ-01,COND-01A,TS-01A,Pattern hợp lệ với chữ hoa và cấu trúc đủ trường,Positive/Edge,Test is_valid_plate true on valid complete string
+REQ-01,COND-01B,TS-01B,"Sai cấu trúc, sai chữ hoa hoặc sai độ dài",Negative,Test is_valid_plate false across invalid patterns
+REQ-02,COND-02A,TS-02A,Làm tròn thời gian lên và tối thiểu 1 giờ,Positive/Edge,"Test 0, 60, 61, 120 minutes"
+REQ-02,COND-02B,TS-02B,Giờ ra trước giờ vào,Negative,Expect INVALID_TIME
+REQ-03,COND-03A,TS-03A,Gói đầu và giá mỗi giờ thêm,Positive,Test 4 and 5 hours
+REQ-03,COND-03B,TS-03B,Giờ không hợp lệ và chạm mức trần,Negative/Edge,"Test 0, 16, 17, 30 hours"
+REQ-04,COND-04A,TS-04A,Tính phí CAR theo gói đầu và giờ thêm,Positive,Test 2 and 3 hours
+REQ-04,COND-04B,TS-04B,Loại xe không hỗ trợ và mức trần CAR,Negative/Edge,"Test TRUCK, 20 and 21 hours"
+REQ-05,COND-05A,TS-05A,"Tính tỷ lệ bãi trống, một phần và đầy",Positive/Edge,Use pytest.approx for fractional rates
+REQ-05,COND-05B,TS-05B,Capacity không dương,Negative,Expect INVALID_CAPACITY
+REQ-06,COND-06A,TS-06A,Eligibility khi biển hợp lệ và nợ dưới ngưỡng,Positive,"debt=99,999 should be eligible"
+REQ-06,COND-06B,TS-06B,"Blacklist, biển sai và debt ở/qua ngưỡng",Negative/Edge,Expected false and NOT_ALLOWED
+REQ-07,COND-07A,TS-07A,Check-in thành công với state ban đầu rỗng,Positive/Edge,inside contains plate; occupied increases one
+REQ-07,COND-07B,TS-07B,Input không hợp lệ không được ghi nhận,Negative,No success path; trace to entry-validation requirement
+REQ-08,COND-08A,TS-08A,Bãi đầy từ chối xe mới,Negative,Expect LOT_FULL
+REQ-08,COND-08B,TS-08B,Đúng capacity sau check-in cuối cùng,Edge,occupied equals capacity
+REQ-09,COND-09A,TS-09A,Plate mới có thể vào khi còn chỗ,Positive,occupied increases once
+REQ-09,COND-09B,TS-09B,Plate hiện diện check-in lặp,Negative/Edge,Expect ALREADY_INSIDE and unchanged occupied
+REQ-10,COND-10A,TS-10A,Checkout thành công và doanh thu cộng dồn,Positive,Fee + inside + occupied + revenue assertions
+REQ-10,COND-10B,TS-10B,Giờ ra sai không được thay đổi state,Negative,Expect INVALID_TIME and snapshot unchanged
+REQ-11,COND-11A,TS-11A,Plate không có trong inside,Negative,Expect NOT_INSIDE
+REQ-11,COND-11B,TS-11B,Checkout lặp sau khi đã xóa plate,Edge,Expect NOT_INSIDE
+REQ-12,COND-12A,TS-12A,Mất vé cộng phụ thu vào fee và revenue,Positive,"Fee and revenue must both include 50,000"
+REQ-12,COND-12B,TS-12B,Mất vé với thời lượng tối thiểu; không mất vé không phụ thu,Edge/Negative,Surcharge exactly once; normal exit excludes surcharge

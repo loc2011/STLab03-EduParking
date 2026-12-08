@@ -1,0 +1,9 @@
+﻿metric,v1,v2
+Executed tests,52,52
+PASS,45,52
+FAIL,7,0
+BLOCKED,0,0
+Pass rate (%),86.5,100.0
+Requirement coverage,12/12,12/12
+Line coverage (%),98.2,100.0
+Branch coverage (%),95.0,100.0

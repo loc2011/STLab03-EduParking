@@ -1,0 +1,176 @@
+
+SETUP    S patch_all
+SETUP    S _session_faker
+SETUP    S event_loop_policy
+        test_parking.py::TestReq01PlateFormat::test_positive_standard_plate_is_valid (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        SETUP    F plate['']
+        test_parking.py::TestReq01PlateFormat::test_negative_wrong_plate_format_is_rejected[] (fixtures used: _session_faker, event_loop_policy, patch_all, plate, request).
+        TEARDOWN F plate['']
+        SETUP    F plate['59a-12345']
+        test_parking.py::TestReq01PlateFormat::test_negative_wrong_plate_format_is_rejected[59a-12345] (fixtures used: _session_faker, event_loop_policy, patch_all, plate, request).
+        TEARDOWN F plate['59a-12345']
+        SETUP    F plate['59A12345']
+        test_parking.py::TestReq01PlateFormat::test_negative_wrong_plate_format_is_rejected[59A12345] (fixtures used: _session_faker, event_loop_policy, patch_all, plate, request).
+        TEARDOWN F plate['59A12345']
+        SETUP    F plate['59A-1234']
+        test_parking.py::TestReq01PlateFormat::test_negative_wrong_plate_format_is_rejected[59A-1234] (fixtures used: _session_faker, event_loop_policy, patch_all, plate, request).
+        TEARDOWN F plate['59A-1234']
+        SETUP    F plate['5A-12345']
+        test_parking.py::TestReq01PlateFormat::test_negative_wrong_plate_format_is_rejected[5A-12345] (fixtures used: _session_faker, event_loop_policy, patch_all, plate, request).
+        TEARDOWN F plate['5A-12345']
+        SETUP    F plate['59AB-12345']
+        test_parking.py::TestReq01PlateFormat::test_negative_wrong_plate_format_is_rejected[59AB-12345] (fixtures used: _session_faker, event_loop_policy, patch_all, plate, request).
+        TEARDOWN F plate['59AB-12345']
+        SETUP    F plate['00A-00000']
+        test_parking.py::TestReq01PlateFormat::test_edge_plate_digit_bounds_are_valid[00A-00000] (fixtures used: _session_faker, event_loop_policy, patch_all, plate, request).
+        TEARDOWN F plate['00A-00000']
+        SETUP    F plate['99Z-99999']
+        test_parking.py::TestReq01PlateFormat::test_edge_plate_digit_bounds_are_valid[99Z-99999] (fixtures used: _session_faker, event_loop_policy, patch_all, plate, request).
+        TEARDOWN F plate['99Z-99999']
+        test_parking.py::TestReq02ParkedHours::test_positive_sixty_one_minutes_rounds_up_to_two_hours (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        test_parking.py::TestReq02ParkedHours::test_negative_checkout_before_checkin_raises_invalid_time (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        SETUP    F minutes[0]
+        SETUP    F expected[1]
+        test_parking.py::TestReq02ParkedHours::test_edge_minimum_and_exact_hour_boundaries[0-1] (fixtures used: _session_faker, event_loop_policy, expected, minutes, patch_all, request).
+        TEARDOWN F expected[1]
+        TEARDOWN F minutes[0]
+        SETUP    F minutes[60]
+        SETUP    F expected[1]
+        test_parking.py::TestReq02ParkedHours::test_edge_minimum_and_exact_hour_boundaries[60-1] (fixtures used: _session_faker, event_loop_policy, expected, minutes, patch_all, request).
+        TEARDOWN F expected[1]
+        TEARDOWN F minutes[60]
+        SETUP    F minutes[120]
+        SETUP    F expected[2]
+        test_parking.py::TestReq02ParkedHours::test_edge_minimum_and_exact_hour_boundaries[120-2] (fixtures used: _session_faker, event_loop_policy, expected, minutes, patch_all, request).
+        TEARDOWN F expected[2]
+        TEARDOWN F minutes[120]
+        test_parking.py::TestReq03MotorbikeFee::test_positive_four_hours_use_base_fee (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        test_parking.py::TestReq03MotorbikeFee::test_positive_five_hours_add_one_hour_fee (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        test_parking.py::TestReq03MotorbikeFee::test_negative_zero_hours_raises_invalid_hours (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        SETUP    F hours[16]
+        SETUP    F expected[29000]
+        test_parking.py::TestReq03MotorbikeFee::test_edge_motorbike_fee_cap[16-29000] (fixtures used: _session_faker, event_loop_policy, expected, hours, patch_all, request).
+        TEARDOWN F expected[29000]
+        TEARDOWN F hours[16]
+        SETUP    F hours[17]
+        SETUP    F expected[30000]
+        test_parking.py::TestReq03MotorbikeFee::test_edge_motorbike_fee_cap[17-30000] (fixtures used: _session_faker, event_loop_policy, expected, hours, patch_all, request).
+        TEARDOWN F expected[30000]
+        TEARDOWN F hours[17]
+        SETUP    F hours[30]
+        SETUP    F expected[30000]
+        test_parking.py::TestReq03MotorbikeFee::test_edge_motorbike_fee_cap[30-30000] (fixtures used: _session_faker, event_loop_policy, expected, hours, patch_all, request).
+        TEARDOWN F expected[30000]
+        TEARDOWN F hours[30]
+        test_parking.py::TestReq04CarFee::test_positive_two_hours_use_base_fee (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        test_parking.py::TestReq04CarFee::test_positive_three_hours_add_one_hour_fee (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        SETUP    F vehicle['TRUCK']
+        test_parking.py::TestReq04CarFee::test_negative_unknown_vehicle_is_rejected[TRUCK] (fixtures used: _session_faker, event_loop_policy, patch_all, request, vehicle).
+        TEARDOWN F vehicle['TRUCK']
+        SETUP    F vehicle['BICYCLE']
+        test_parking.py::TestReq04CarFee::test_negative_unknown_vehicle_is_rejected[BICYCLE] (fixtures used: _session_faker, event_loop_policy, patch_all, request, vehicle).
+        TEARDOWN F vehicle['BICYCLE']
+        SETUP    F hours[20]
+        test_parking.py::TestReq04CarFee::test_edge_car_fee_reaches_and_stays_at_cap[20] (fixtures used: _session_faker, event_loop_policy, hours, patch_all, request).
+        TEARDOWN F hours[20]
+        SETUP    F hours[21]
+        test_parking.py::TestReq04CarFee::test_edge_car_fee_reaches_and_stays_at_cap[21] (fixtures used: _session_faker, event_loop_policy, hours, patch_all, request).
+        TEARDOWN F hours[21]
+        test_parking.py::TestReq04CarFee::test_negative_checkin_rejects_unknown_vehicle (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        test_parking.py::TestReq05OccupancyRate::test_positive_one_of_four_is_twenty_five_percent (fixtures used: _session_faker, event_loop_policy, patch_all, request).
+        SETUP    F capacity[0]
+        test_parking.py::TestReq05OccupancyRate::test_negative_nonpositive_capacity_is_rejected[0] (fixtures used: _session_faker, capacity, event_loop_policy, patch_all, request).
+        TEARDOWN F capacity[0]
+        SETUP    F capacity[-1]
+        test_parking.py::TestReq05OccupancyRate::test_negative_nonpositive_capacity_is_rejected[-1] (fixtures used: _session_faker, capacity, event_loop_policy, patch_all, request).
+        TEARDOWN F capacity[-1]
+        SETUP    F occupied[0]
+        SETUP    F capacity[10]
+        SETUP    F expected[0.0]
+        test_parking.py::TestReq05OccupancyRate::test_edge_empty_and_full_lot_rates[0-10-0.0] (fixtures used: _session_faker, capacity, event_loop_policy, expected, occupied, patch_all, request).
+        TEARDOWN F expected[0.0]
+        TEARDOWN F capacity[10]
+        TEARDOWN F occupied[0]
+        SETUP    F occupied[10]
+        SETUP    F capacity[10]
+        SETUP    F expected[100.0]
+        test_parking.py::TestReq05OccupancyRate::test_edge_empty_and_full_lot_rates[10-10-100.0] (fixtures used: _session_faker, capacity, event_loop_policy, expected, occupied, patch_all, request).
+        TEARDOWN F expected[100.0]
+        TEARDOWN F capacity[10]
+        TEARDOWN F occupied[10]
+        SETUP    F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        test_parking.py::TestReq06EntryEligibility::test_positive_valid_plate_without_debt_can_enter (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq06EntryEligibility, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F debt[99999]
+        SETUP    F expected[True]
+        test_parking.py::TestReq06EntryEligibility::test_edge_debt_must_be_strictly_below_limit[99999-True] (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq06EntryEligibility, debt, event_loop_policy, expected, patch_all, request).
+        TEARDOWN F expected[True]
+        TEARDOWN F debt[99999]
+        TEARDOWN F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F debt[100000]
+        SETUP    F expected[False]
+        test_parking.py::TestReq06EntryEligibility::test_edge_debt_must_be_strictly_below_limit[100000-False] (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq06EntryEligibility, debt, event_loop_policy, expected, patch_all, request).
+        TEARDOWN F expected[False]
+        TEARDOWN F debt[100000]
+        TEARDOWN F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F debt[100001]
+        SETUP    F expected[False]
+        test_parking.py::TestReq06EntryEligibility::test_edge_debt_must_be_strictly_below_limit[100001-False] (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq06EntryEligibility, debt, event_loop_policy, expected, patch_all, request).
+        TEARDOWN F expected[False]
+        TEARDOWN F debt[100001]
+        TEARDOWN F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        test_parking.py::TestReq06EntryEligibility::test_negative_blacklisted_plate_cannot_enter (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq06EntryEligibility, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        test_parking.py::TestReq06EntryEligibility::test_negative_invalid_plate_cannot_enter (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq06EntryEligibility, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        test_parking.py::TestReq06EntryEligibility::test_negative_checkin_denied_without_changing_state (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq06EntryEligibility, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq06EntryEligibility
+        SETUP    F _xunit_setup_method_fixture_TestReq07SuccessfulCheckin
+        test_parking.py::TestReq07SuccessfulCheckin::test_positive_checkin_records_vehicle_and_increments_occupied (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq07SuccessfulCheckin, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq07SuccessfulCheckin
+        SETUP    F _xunit_setup_method_fixture_TestReq07SuccessfulCheckin
+        test_parking.py::TestReq07SuccessfulCheckin::test_edge_first_vehicle_changes_empty_lot_to_one_occupied (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq07SuccessfulCheckin, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq07SuccessfulCheckin
+        SETUP    F _xunit_setup_method_fixture_TestReq08FullLot
+        test_parking.py::TestReq08FullLot::test_negative_full_lot_rejects_checkin_without_state_change (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq08FullLot, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq08FullLot
+        SETUP    F _xunit_setup_method_fixture_TestReq08FullLot
+        test_parking.py::TestReq08FullLot::test_edge_capacity_one_is_full_after_first_successful_checkin (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq08FullLot, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq08FullLot
+        SETUP    F _xunit_setup_method_fixture_TestReq09AlreadyInside
+        test_parking.py::TestReq09AlreadyInside::test_negative_duplicate_checkin_raises_and_keeps_occupied_unchanged (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq09AlreadyInside, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq09AlreadyInside
+        SETUP    F _xunit_setup_method_fixture_TestReq09AlreadyInside
+        test_parking.py::TestReq09AlreadyInside::test_positive_different_plate_can_enter_while_first_is_inside (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq09AlreadyInside, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq09AlreadyInside
+        SETUP    F _xunit_setup_method_fixture_TestReq10Checkout
+        test_parking.py::TestReq10Checkout::test_positive_checkout_returns_fee_and_updates_all_state (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq10Checkout, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq10Checkout
+        SETUP    F _xunit_setup_method_fixture_TestReq10Checkout
+        test_parking.py::TestReq10Checkout::test_positive_revenue_accumulates_across_two_checkouts (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq10Checkout, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq10Checkout
+        SETUP    F _xunit_setup_method_fixture_TestReq10Checkout
+        test_parking.py::TestReq10Checkout::test_negative_invalid_time_keeps_vehicle_and_revenue_unchanged (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq10Checkout, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq10Checkout
+        SETUP    F _xunit_setup_method_fixture_TestReq11NotInside
+        test_parking.py::TestReq11NotInside::test_negative_checkout_unknown_plate_raises_not_inside (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq11NotInside, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq11NotInside
+        SETUP    F _xunit_setup_method_fixture_TestReq11NotInside
+        test_parking.py::TestReq11NotInside::test_edge_second_checkout_after_success_is_not_inside (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq11NotInside, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq11NotInside
+        SETUP    F _xunit_setup_method_fixture_TestReq12LostTicket
+        test_parking.py::TestReq12LostTicket::test_positive_lost_ticket_adds_surcharge_to_fee_and_revenue (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq12LostTicket, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq12LostTicket
+        SETUP    F _xunit_setup_method_fixture_TestReq12LostTicket
+        test_parking.py::TestReq12LostTicket::test_edge_lost_ticket_surcharge_is_added_once (fixtures used: _session_faker, _xunit_setup_method_fixture_TestReq12LostTicket, event_loop_policy, patch_all, request).
+        TEARDOWN F _xunit_setup_method_fixture_TestReq12LostTicket
+TEARDOWN S event_loop_policy
+TEARDOWN S _session_faker
+TEARDOWN S patch_all
+52 passed in 0.07s

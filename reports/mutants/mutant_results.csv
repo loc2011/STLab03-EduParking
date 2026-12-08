@@ -1,0 +1,6 @@
+﻿mutant_id,description,outcome,pytest_exit_code,evidence
+M1,Debt boundary uses <= instead of <,KILLED,1,"+      where <parking_app.ParkingLot object at 0x7f15dbca5ba0> = <test_parking.TestReq06EntryEligibility object at 0x7f15dbca6b10>.lot | FAILED test_parking.py::TestReq06EntryEligibility::test_negative_checkin_denied_without_changing_state - Failed: DID NOT RAISE <class 'ValueError'> | 2 failed, 50 passed in 0.08s"
+M2,Exact 60 minutes is rounded to the next hour,KILLED,1,"+  where 3 = parked_hours(datetime.datetime(2026, 1, 10, 8, 0), (datetime.datetime(2026, 1, 10, 8, 0) + datetime.timedelta(seconds=7200))) | +    where datetime.timedelta(seconds=7200) = timedelta(minutes=120) | 2 failed, 50 passed in 0.10s"
+M3,Remove motorcycle/car maximum fee cap,KILLED,1,"FAILED test_parking.py::TestReq04CarFee::test_edge_car_fee_reaches_and_stays_at_cap[21] - AssertionError: assert 210000 == 200000 | +  where 210000 = parking_fee('CAR', 21) | 3 failed, 49 passed in 0.10s"
+M4,Increment occupied before duplicate-plate rejection,KILLED,1,"0, | ) | 1 failed, 51 passed in 0.09s"
+M5,Lost-ticket surcharge is omitted from revenue,KILLED,1,"+  where 5000 = <parking_app.ParkingLot object at 0x7f6d5a35ad50>.revenue | +    where <parking_app.ParkingLot object at 0x7f6d5a35ad50> = <test_parking.TestReq12LostTicket object at 0x7f6d5a27a490>.lot | 2 failed, 50 passed in 0.10s"
